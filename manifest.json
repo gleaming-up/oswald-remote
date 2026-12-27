@@ -1,0 +1,14 @@
+{
+  "id": "/oswald-remote/",
+  "name": "Oswald",
+  "short_name": "Oswald",
+  "description": "Oswald Magical Clicker Remote",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#071026",
+  "theme_color": "#071026",
+  "version": "1798352335633",
+  "icons": []
+}
