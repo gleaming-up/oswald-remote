@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Oswald">
 <title>Oswald</title>
-<link rel="manifest" href="./manifest.json?v=1798352335633">
-
+<link rel="manifest" href="./manifest.json?v=1798357894828">
+<link rel="icon" type="image/png" href="./icon-192.png?v=1798357894828"><link rel="apple-touch-icon" href="./icon-192.png?v=1798357894828">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI",sans-serif;background:radial-gradient(circle at 50% 15%,#162d63 0%,#071026 65%,#040917 100%);color:#f8f3e6;display:flex;flex-direction:column;align-items:center;padding:18px 16px 36px;overflow-x:hidden}
@@ -51,7 +51,7 @@ input[type=file]{width:100%;font-size:13px;color:#ffe49c;margin-bottom:10px}
 <div class="frame">
   <div class="topbar">
     <div class="brand">
-
+      <img id="topIcon" src="./icon-192.png?v=1798357894828" alt="icon">
       <div><div class="brand-title" id="dispTitle">Oswald</div><div class="brand-sub">Magical Clicker Remote v4.0.5</div></div>
     </div>
     <div class="top-actions">
@@ -71,7 +71,7 @@ input[type=file]{width:100%;font-size:13px;color:#ffe49c;margin-bottom:10px}
     <button class="sub-btn" onclick="checkStatusNow()">🔄 カルテ・状態更新</button>
   </div>
 
-  <div class="card " id="brandCard">
+  <div class="card hidden" id="brandCard">
     <h3>🎨 アイコン画像＆アプリ名の着せ替え</h3>
     <p>スマホ内の画像と好きな名前を選んで「保存して反映」を押すだけで、PCやGitHubを開かずにアプリアイコンと名前を更新できます。</p>
     <label style="font-size:12px;color:#ffe49c">アプリ表示名（初期値：Oswald）</label>
@@ -106,7 +106,7 @@ input[type=file]{width:100%;font-size:13px;color:#ffe49c;margin-bottom:10px}
 </div>
 
 <script>
-const CURRENT_VER = "1798352335633";
+const CURRENT_VER = "1798357894828";
 let pendingIcon192 = null;
 let pendingIcon512 = null;
 
@@ -253,7 +253,7 @@ async function submitBrandUpdate() {
 absorbPairingHash();
 loadCfg();
 checkStatusNow();
-if ("serviceWorker" in navigator) { navigator.serviceWorker.register("./sw.js?v=1798352335633").catch(function(){}); }
+if ("serviceWorker" in navigator) { navigator.serviceWorker.register("./sw.js?v=1798357894828").catch(function(){}); }
 if (location.search.indexOf("ready=") !== -1) {
   history.replaceState(null, "", location.pathname);
   showOverlay("🎉", "アイコン＆名前反映完了！", "Chrome右上の『⋮』メニューから『アプリをインストール（またはホーム画面に追加）』を押すと、専用アイコンでホーム画面に設置できます！");
