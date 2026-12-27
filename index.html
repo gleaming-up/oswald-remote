@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#071026">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Oswald">
+<title>Oswald</title>
+<link rel="manifest" href="./manifest.json?v=1798352335633">
+
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI",sans-serif;background:radial-gradient(circle at 50% 15%,#162d63 0%,#071026 65%,#040917 100%);color:#f8f3e6;display:flex;flex-direction:column;align-items:center;padding:18px 16px 36px;overflow-x:hidden}
+.frame{width:100%;max-width:420px;border:1.5px solid rgba(218,180,96,.55);border-radius:26px;padding:18px 16px 22px;background:rgba(8,18,42,.82);box-shadow:0 14px 40px rgba(0,0,0,.6),inset 0 0 24px rgba(218,180,96,.12);position:relative}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:42px;height:42px;border-radius:11px;border:1.5px solid #e2b857;object-fit:cover;background:#0d1b3e}
+.brand-title{font-size:20px;font-weight:800;letter-spacing:.5px;color:#ffe49c;text-shadow:0 2px 10px rgba(255,204,77,.35)}
+.brand-sub{font-size:11px;color:#9db2da}
+.top-actions{display:flex;gap:8px}
+.icon-btn{background:rgba(255,255,255,.08);border:1px solid rgba(218,180,96,.45);color:#ffe49c;border-radius:12px;padding:8px 11px;font-size:13px;font-weight:700;cursor:pointer}
+.bulb-wrap{display:flex;flex-direction:column;align-items:center;margin:8px 0 16px}
+.bulb{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#ff9e9e,#e62222 60%,#800808);border:2px solid #ffd27d;box-shadow:0 0 22px rgba(255,56,56,.75);transition:transform .18s,box-shadow .18s}
+.bulb.spark{transform:scale(1.16);box-shadow:0 0 42px #ff4040,0 0 70px #ffd24d}
+.stem{width:12px;height:14px;background:linear-gradient(90deg,#8d99ae,#edf2f4,#8d99ae);border-radius:2px}
+.karte-pill{margin-top:10px;font-size:12px;padding:6px 14px;border-radius:999px;background:rgba(22,45,95,.85);border:1px solid rgba(218,180,96,.4);color:#d7e3fc}
+.karte-pill.warn{background:rgba(120,28,28,.88);border-color:#ff8585;color:#ffe3e3;font-weight:700}
+.main-btn{width:100%;border:none;border-radius:20px;padding:18px 16px;margin-bottom:12px;font-size:17px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .12s}
+.main-btn:active{transform:scale(.97)}
+.btn-red{background:linear-gradient(180deg,#ff4b4b 0%,#c81d25 100%);color:#fff;border:2px solid #ffd27d;box-shadow:0 8px 22px rgba(220,30,40,.45)}
+.btn-gold{background:linear-gradient(180deg,#f6d365 0%,#d4a034 100%);color:#141b2d;border:1.5px solid #fff1b8;box-shadow:0 6px 18px rgba(212,160,52,.35)}
+.sub-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.sub-btn{background:rgba(19,36,78,.9);border:1px solid rgba(218,180,96,.4);color:#e8effd;border-radius:14px;padding:13px 10px;font-size:13px;font-weight:700;cursor:pointer;text-align:center;text-decoration:none;display:block}
+.card{margin-top:14px;padding:14px;border-radius:18px;background:rgba(14,28,62,.95);border:1.5px solid #e2b857}
+.card h3{margin:0 0 8px;font-size:15px;color:#ffe49c}
+.card p{margin:0 0 10px;font-size:12.5px;line-height:1.55;color:#cbd8f2}
+input[type=text],input[type=password]{width:100%;padding:11px 12px;border-radius:11px;border:1px solid rgba(218,180,96,.5);background:#060e22;color:#fff;font-size:14px;margin-bottom:10px}
+input[type=file]{width:100%;font-size:13px;color:#ffe49c;margin-bottom:10px}
+.preview-box{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.preview-box img{width:64px;height:64px;border-radius:15px;border:2px solid #e2b857;object-fit:cover;background:#09142e}
+.overlay{position:fixed;inset:0;background:rgba(5,12,30,.9);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:999;padding:24px;text-align:center}
+.overlay.show{display:flex}
+.overlay-box{border:2px solid #ffd27d;background:radial-gradient(circle,#183472,#08132c);border-radius:26px;padding:28px 22px;max-width:340px;width:100%;box-shadow:0 0 45px rgba(255,210,125,.35)}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="topbar">
+    <div class="brand">
+
+      <div><div class="brand-title" id="dispTitle">Oswald</div><div class="brand-sub">Magical Clicker Remote v4.0.5</div></div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" onclick="togglePanel('brandCard')">🎨 着せ替え</button>
+      <button class="icon-btn" onclick="togglePanel('cfgCard')">⚙️</button>
+    </div>
+  </div>
+  <div class="bulb-wrap">
+    <div class="bulb" id="clickerBulb"></div>
+    <div class="stem"></div>
+    <div class="karte-pill" id="karteBadge">🛡️ 接続ステータス確認中...</div>
+  </div>
+  <button class="main-btn btn-red" onclick="runTotSync()">⚡ タワテラ即時反映</button>
+  <button class="main-btn btn-gold" onclick="openDrlRemote()">🚝 リゾートライン運行リモコン</button>
+  <div class="sub-grid">
+    <a class="sub-btn" id="legacyRemoteLink" href="#" target="_blank" rel="noopener">🏰 合体リモコン本体</a>
+    <button class="sub-btn" onclick="checkStatusNow()">🔄 カルテ・状態更新</button>
+  </div>
+
+  <div class="card " id="brandCard">
+    <h3>🎨 アイコン画像＆アプリ名の着せ替え</h3>
+    <p>スマホ内の画像と好きな名前を選んで「保存して反映」を押すだけで、PCやGitHubを開かずにアプリアイコンと名前を更新できます。</p>
+    <label style="font-size:12px;color:#ffe49c">アプリ表示名（初期値：Oswald）</label>
+    <input type="text" id="brandNameInput" value="Oswald" placeholder="Oswald">
+    <label style="font-size:12px;color:#ffe49c">アイコン画像（長押し保存したオズワルド画像を選択）</label>
+    <input type="file" id="brandFileInput" accept="image/*" onchange="previewSelectedIcon(this)">
+    <div class="preview-box" id="previewWrap" style="display:none">
+      <img id="iconPreviewImg" alt="preview">
+      <div style="font-size:12px;color:#cbd8f2">正方形(512px/192px)に自動整形して登録します</div>
+    </div>
+    <button class="main-btn btn-gold" style="padding:13px;font-size:15px;margin-bottom:4px" onclick="submitBrandUpdate()">✨ アイコン＆名前を保存して反映</button>
+    <div id="brandProgress" style="font-size:12.5px;color:#ffe49c;margin-top:6px"></div>
+  </div>
+
+  <div class="card hidden" id="cfgCard">
+    <h3>⚙️ 中継ハブ接続ペアリング設定</h3>
+    <p>自動ペアリング済みの場合は変更不要です（URLは /macros/s/.../exec 形式）。</p>
+    <input type="text" id="hubUrlInput" placeholder="https://script.google.com/macros/s/.../exec">
+    <input type="password" id="secretKeyInput" placeholder="REMOTE_SECRET_KEY">
+    <input type="text" id="drlUrlInput" placeholder="リゾートラインURL">
+    <button class="main-btn btn-gold" style="padding:12px;font-size:14px;margin:0" onclick="saveManualConfig()">保存して再接続</button>
+  </div>
+</div>
+
+<div class="overlay" id="doneOverlay" onclick="closeOverlay()">
+  <div class="overlay-box">
+    <div style="font-size:44px;margin-bottom:8px" id="ovEmoji">✨</div>
+    <div style="font-size:21px;font-weight:800;color:#ffe49c;margin-bottom:10px" id="ovTitle">反映完了！</div>
+    <div style="font-size:13.5px;line-height:1.6;color:#e8effd;margin-bottom:16px" id="ovMsg"></div>
+    <div style="font-size:12px;color:#9db2da">（画面のどこをタップしても閉じます）</div>
+  </div>
+</div>
+
+<script>
+const CURRENT_VER = "1798352335633";
+let pendingIcon192 = null;
+let pendingIcon512 = null;
+
+function absorbPairingHash() {
+  if (location.hash && location.hash.indexOf("#pair=") === 0) {
+    try {
+      const raw = decodeURIComponent(location.hash.slice(6));
+      const json = JSON.parse(atob(raw));
+      if (json.hub) localStorage.setItem("osw_hub_url", json.hub);
+      if (json.key) localStorage.setItem("osw_secret_key", json.key);
+      if (json.drl) localStorage.setItem("osw_drl_url", json.drl);
+      if (json.legacy) localStorage.setItem("osw_legacy_url", json.legacy);
+      history.replaceState(null, "", location.pathname + location.search);
+    } catch (e) {}
+  }
+}
+function loadCfg() {
+  const hub = localStorage.getItem("osw_hub_url") || "";
+  const key = localStorage.getItem("osw_secret_key") || "";
+  const drl = localStorage.getItem("osw_drl_url") || "https://script.google.com/a/macros/gleaming-up.com/s/AKfycbxLvS79NrsnyufbLEXy6tWD8ZYsZgZjYz1x63g0E_FahUIRjcpPcUEJ-zUtXt4HO_JH/exec";
+  const legacy = localStorage.getItem("osw_legacy_url") || hub;
+  document.getElementById("hubUrlInput").value = hub;
+  document.getElementById("secretKeyInput").value = key;
+  document.getElementById("drlUrlInput").value = drl;
+  document.getElementById("legacyRemoteLink").href = legacy || "#";
+  if (!hub || !key) document.getElementById("cfgCard").classList.remove("hidden");
+  return { hub: hub, key: key, drl: drl };
+}
+function saveManualConfig() {
+  localStorage.setItem("osw_hub_url", document.getElementById("hubUrlInput").value.trim().replace("/a/macros/gleaming-up.com/s/", "/macros/s/"));
+  localStorage.setItem("osw_secret_key", document.getElementById("secretKeyInput").value.trim());
+  localStorage.setItem("osw_drl_url", document.getElementById("drlUrlInput").value.trim());
+  document.getElementById("cfgCard").classList.add("hidden");
+  checkStatusNow();
+}
+function togglePanel(id) { document.getElementById(id).classList.toggle("hidden"); }
+function showOverlay(emoji, title, msg) {
+  document.getElementById("ovEmoji").textContent = emoji;
+  document.getElementById("ovTitle").textContent = title;
+  document.getElementById("ovMsg").textContent = msg;
+  document.getElementById("doneOverlay").classList.add("show");
+}
+function closeOverlay() { document.getElementById("doneOverlay").classList.remove("show"); }
+function sparkBulb() {
+  const b = document.getElementById("clickerBulb");
+  b.classList.add("spark");
+  setTimeout(function(){ b.classList.remove("spark"); }, 900);
+}
+async function callHubApi(cmd, extra) {
+  const cfg = loadCfg();
+  if (!cfg.hub || !cfg.key) {
+    document.getElementById("cfgCard").classList.remove("hidden");
+    throw new Error("先に中継ハブ接続ペアリングを設定してください。");
+  }
+  const bodyObj = Object.assign({ source: "OSWALD_PWA_REMOTE", secret: cfg.key, cmd: cmd }, extra || {});
+  const res = await fetch(cfg.hub, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(bodyObj), redirect: "follow" });
+  return await res.json();
+}
+async function checkStatusNow() {
+  const badge = document.getElementById("karteBadge");
+  try {
+    const data = await callHubApi("PING");
+    if (!data.ok) throw new Error(data.error || "認証エラー");
+    if (data.karteCount > 0) {
+      badge.className = "karte-pill warn";
+      badge.textContent = "⚠️ 未監査エラーカルテ: " + data.karteCount + "件（ミラコスタで点検可）";
+    } else {
+      badge.className = "karte-pill";
+      badge.textContent = "🛡️ 未監査カルテ: 0件 ／ 待機シート: " + data.pendingSheets + "枚";
+    }
+  } catch (e) {
+    badge.className = "karte-pill warn";
+    badge.textContent = "⚙️ ペアリング確認が必要です（右上⚙️をタップ）";
+  }
+}
+async function runTotSync() {
+  sparkBulb();
+  showOverlay("⚡", "オズワルド通信中...", "タワテラ命令シートの即時反映を実行しています...");
+  try {
+    const data = await callHubApi("RUN_TOT_SYNC");
+    if (!data.ok) throw new Error(data.error || "実行失敗");
+    sparkBulb();
+    showOverlay("✨", "反映完了！", data.message || "タワテラへの反映が完了しました！");
+    checkStatusNow();
+  } catch (e) {
+    showOverlay("⚠️", "通信確認", String(e.message || e) + "（Webアプリのアクセス権限が『全員』になっているか確認してください）");
+  }
+}
+function openDrlRemote() {
+  sparkBulb();
+  const cfg = loadCfg();
+  window.open(cfg.drl, "_blank", "noopener");
+}
+function renderSquarePngBase64(img, size) {
+  const cv = document.createElement("canvas");
+  cv.width = size; cv.height = size;
+  const ctx = cv.getContext("2d");
+  const s = Math.min(img.width, img.height);
+  const sx = (img.width - s) / 2, sy = (img.height - s) / 2;
+  ctx.drawImage(img, sx, sy, s, s, 0, 0, size, size);
+  return cv.toDataURL("image/png");
+}
+function previewSelectedIcon(input) {
+  if (!input.files || !input.files[0]) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    const img = new Image();
+    img.onload = function() {
+      const url512 = renderSquarePngBase64(img, 512);
+      const url192 = renderSquarePngBase64(img, 192);
+      pendingIcon512 = url512.split(",")[1];
+      pendingIcon192 = url192.split(",")[1];
+      document.getElementById("iconPreviewImg").src = url192;
+      document.getElementById("previewWrap").style.display = "flex";
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(input.files[0]);
+}
+async function submitBrandUpdate() {
+  const newName = document.getElementById("brandNameInput").value.trim() || "Oswald";
+  const prog = document.getElementById("brandProgress");
+  prog.textContent = "⚡ GitHubへアイコンと名前を書き込み中...";
+  try {
+    const data = await callHubApi("UPDATE_BRAND", { appName: newName, icon192: pendingIcon192, icon512: pendingIcon512 });
+    if (!data.ok) throw new Error(data.error || "更新失敗");
+    const targetVer = data.ver;
+    prog.textContent = "⏳ GitHub Pagesへの配信完了を待機中（約25秒後に自動更新されます）...";
+    for (let i = 0; i < 16; i++) {
+      await new Promise(function(r){ setTimeout(r, 4000); });
+      try {
+        const mf = await fetch("./manifest.json?t=" + Date.now(), { cache: "no-store" }).then(function(r){ return r.json(); });
+        if (mf && mf.version === targetVer) {
+          location.replace("./?ready=" + targetVer);
+          return;
+        }
+      } catch (ignore) {}
+    }
+    location.replace("./?ready=" + targetVer);
+  } catch (e) {
+    prog.textContent = "⚠️ エラー: " + String(e.message || e);
+  }
+}
+absorbPairingHash();
+loadCfg();
+checkStatusNow();
+if ("serviceWorker" in navigator) { navigator.serviceWorker.register("./sw.js?v=1798352335633").catch(function(){}); }
+if (location.search.indexOf("ready=") !== -1) {
+  history.replaceState(null, "", location.pathname);
+  showOverlay("🎉", "アイコン＆名前反映完了！", "Chrome右上の『⋮』メニューから『アプリをインストール（またはホーム画面に追加）』を押すと、専用アイコンでホーム画面に設置できます！");
+}
+</script>
+</body>
+</html>
